@@ -25,7 +25,7 @@
       <div class="ph-meta">Scheduled for <%= @job.at.utc.strftime("%Y-%m-%d %H:%M:%S UTC") %></div>
     <%- end %>
   </div>
-  <div style="padding: 20px 16px;">
+  <div class="panel-body">
     <%= action.render_partial(:job_info) %>
   </div>
 </div>

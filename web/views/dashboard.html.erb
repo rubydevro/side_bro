@@ -30,23 +30,24 @@
   </div>
 </div>
 
+<div class="chart-grid">
 <!-- Realtime chart panel -->
 <div class="panel">
   <div class="panel-head">
     <div class="ph-title">Throughput · last <span id="chartWindow">60s</span></div>
     <div class="ph-meta"><span id="chartTime"></span></div>
     <div class="ph-spacer"></div>
-    <div style="display:flex; align-items:center; gap:14px; font-size:12px; color:var(--text-dim);">
-      <span style="display:inline-flex; align-items:center; gap:6px"><span class="legend-dot" style="background:var(--cyan); box-shadow:0 0 6px var(--cyan)"></span>Processed</span>
-      <span style="display:inline-flex; align-items:center; gap:6px"><span class="legend-dot" style="background:var(--red); box-shadow:0 0 6px var(--red)"></span>Failed</span>
+    <div class="chart-legend">
+      <span><span class="legend-dot legend-processed"></span>Processed</span>
+      <span><span class="legend-dot legend-failed"></span>Failed</span>
     </div>
   </div>
   <div class="chart-wrap">
-    <svg id="liveChart" viewBox="0 0 1200 280" preserveAspectRatio="none"></svg>
+    <svg id="liveChart"></svg>
     <div class="chart-tooltip" id="chartTip">
       <div class="tip-time" id="tipTime"></div>
-      <div class="tip-row"><span class="legend-dot" style="background:var(--cyan)"></span>Processed: <b id="tipProc">0</b></div>
-      <div class="tip-row"><span class="legend-dot" style="background:var(--red)"></span>Failed: <b id="tipFail">0</b></div>
+      <div class="tip-row"><span class="legend-dot legend-processed"></span>Processed: <b id="tipProc">0</b></div>
+      <div class="tip-row"><span class="legend-dot legend-failed"></span>Failed: <b id="tipFail">0</b></div>
     </div>
   </div>
 </div>
@@ -64,9 +65,10 @@
       <button class="chip" data-range="6m">6 months</button>
     </div>
   </div>
-  <div class="chart-wrap" style="padding: 24px 28px 28px;">
-    <svg id="historyChart" viewBox="0 0 1200 320" preserveAspectRatio="none"></svg>
+  <div class="chart-wrap">
+    <svg id="historyChart"></svg>
   </div>
+</div>
 </div>
 
 <!-- Redis panel -->
@@ -121,4 +123,4 @@ window.HISTORY_DATA = {
 };
 window.SIDE_BRO_ROOT = '<%= action.root_path %>';
 </script>
-<script src="<%= action.root_path %>assets/javascripts/dashboard.js" nonce="<%= nonce %>"></script>
+<script src="<%= action.asset_path("javascripts/dashboard.js") %>" nonce="<%= nonce %>"></script>

@@ -126,11 +126,15 @@ module SideBro
           @filter_job  = params["filter_job"].to_s.strip
           @filter_args = params["filter_args"].to_s.strip
           @filtering   = !@filter_job.empty? || !@filter_args.empty?
+          @search      = params["q"].to_s.strip
+          @searching   = !@search.empty?
+          needle       = @search.downcase
 
-          if @filtering
+          if @filtering || @searching
             @jobs = @queue.lazy.select { |j|
               (@filter_job.empty?  || job_display_class(j).include?(@filter_job)) &&
-              (@filter_args.empty? || display_args(j).include?(@filter_args))
+              (@filter_args.empty? || display_args(j).include?(@filter_args)) &&
+              (!@searching || [j.jid, job_display_class(j), display_args(j)].any? { |f| f.to_s.downcase.include?(needle) })
             }.first(@per_page)
             @total = nil
           else

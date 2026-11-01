@@ -30,6 +30,13 @@ module SideBro
       script.end_with?("/") ? script : "#{script}/"
     end
 
+    # Appends the file mtime so browsers refetch an asset when it changes
+    def asset_path(path)
+      file = File.join(SideBro::Web::ASSETS_PATH, path)
+      version = File.exist?(file) ? File.mtime(file).to_i : SideBro::VERSION
+      "#{root_path}assets/#{path}?v=#{version}"
+    end
+
     def locale
       session[:locale] || "en"
     end

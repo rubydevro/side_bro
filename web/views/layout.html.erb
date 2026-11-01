@@ -6,8 +6,8 @@
   <title>SideBro<%= @page_title ? " — #{@page_title}" : "" %></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<%= action.root_path %>assets/stylesheets/style.css" nonce="<%= nonce %>">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="<%= action.asset_path("stylesheets/style.css") %>" nonce="<%= nonce %>">
 </head>
 <body>
 <div class="app">
@@ -52,10 +52,9 @@
 
     <%= content %>
 
-    <%= action.render_partial(:footer) %>
   </main>
 
 </div>
-<script src="<%= action.root_path %>assets/javascripts/application.js" nonce="<%= nonce %>"></script>
+<script src="<%= action.asset_path("javascripts/application.js") %>" nonce="<%= nonce %>"></script>
 </body>
 </html>

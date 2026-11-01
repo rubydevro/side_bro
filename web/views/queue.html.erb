@@ -21,11 +21,15 @@
 </div>
 
 <div class="toolbar">
-  <div class="search">
+  <form class="search" method="get" action="<%= action.root_path %>queues/<%= action.h(@queue.name) %>">
+    <%- request_params = action.request.params.reject { |k, _| %w[q page].include?(k) } %>
+    <%- request_params.each do |k, v| %>
+      <input type="hidden" name="<%= action.h(k) %>" value="<%= action.h(v) %>">
+    <%- end %>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input id="queueSearch" placeholder="Search jobs, args, JIDs…" />
-    <kbd>⌘K</kbd>
-  </div>
+    <input id="queueSearch" name="q" value="<%= action.h(@search) %>" placeholder="Search class, args, JID — press Enter" autocomplete="off" />
+    <button type="submit" class="btn ghost search-btn">Search</button>
+  </form>
 
   <div class="divider-v"></div>
 
@@ -76,6 +80,16 @@
 </div>
 <%- end %>
 
+<%- if @searching %>
+<div class="active-filters">
+  <span>Search results for</span>
+  <span class="filter-tag">
+    <span><%= action.h(@search) %></span>
+    <a href="?<%= action.query_string("q" => nil, "page" => "1") %>" class="x" title="Clear search">✕</a>
+  </span>
+</div>
+<%- end %>
+
 <%- if @jobs.empty? %>
   <div class="panel">
     <div class="empty"><%= action.t(:no_jobs) %></div>
@@ -85,7 +99,7 @@
     <div class="panel-head">
       <div class="ph-title">Jobs</div>
       <div class="ph-meta">
-        <%- if @filtering %>
+        <%- if @filtering || @searching %>
           first <%= @jobs.size %> matches · newest first
         <%- else %>
           <%= @total %> total · sorted <%= @asc ? "newest first" : "oldest first" %>
@@ -158,7 +172,7 @@
     </div>
 
     <div class="panel-foot">
-      <%- if @filtering %>
+      <%- if @filtering || @searching %>
         <div class="paging" style="color:var(--text-faint);font-size:12px;justify-content:center">
           Showing first <%= @per_page %> matches — filtered results are not paginated
         </div>
@@ -172,14 +186,7 @@
 <script nonce="<%= nonce %>">
 (function () {
   var input = document.getElementById("queueSearch");
-  var table = document.getElementById("queueTable");
-  if (!input || !table) return;
-  input.addEventListener("input", function () {
-    var q = input.value.toLowerCase();
-    table.querySelectorAll("tbody tr").forEach(function (row) {
-      row.style.display = q === "" || row.textContent.toLowerCase().includes(q) ? "" : "none";
-    });
-  });
+  if (!input) return;
   document.addEventListener("keydown", function (e) {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
