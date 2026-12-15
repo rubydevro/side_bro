@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 require "sidekiq"
+# Stats, Queue, ProcessSet, the sorted sets and Workers live in sidekiq/api,
+# which require "sidekiq" alone doesn't load: an app that hasn't loaded it
+# some other way got NameError (uninitialized constant Sidekiq::Stats).
+require "sidekiq/api"
 
 module SideBro
   class Web
