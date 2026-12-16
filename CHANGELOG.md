@@ -1,5 +1,7 @@
 ## [Unreleased]
 
+- Fix `NameError: uninitialized constant Sidekiq::Stats` on every dashboard page in apps that hadn't loaded `sidekiq/api` some other way: `require "sidekiq"` alone doesn't define `Stats`, `Queue`, `ProcessSet`, the sorted sets or `Workers`. SideBro now requires `sidekiq/api` itself.
+
 ## [0.2.2] - 2026-05-21
 
 - Fix table cell overflow on retries/morgue/queues/busy/scheduled pages — removed `white-space: pre-line` override that defeated `.args` truncation
